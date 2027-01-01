@@ -9,7 +9,7 @@ struct DownloadTaskItem: Identifiable {
     var state: State = .pending
     var progress: Double = 0
 
-    enum State {
+        enum State: Equatable {
         case pending, downloading, finished, failed(String)
     }
 }
