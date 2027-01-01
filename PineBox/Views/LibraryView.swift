@@ -236,16 +236,16 @@ struct DownloadTaskRow: View {
         .padding(.vertical, 2)
     }
 
-    private var statusText: Text {
+    @ViewBuilder private var statusText: some View {
         switch task.state {
         case .pending:
-            return Text("排队中").foregroundStyle(Theme.textSecondary)
+            Text("排队中").foregroundStyle(Theme.textSecondary)
         case .downloading:
-            return Text("\(Int(task.progress * 100))%").foregroundStyle(Theme.textSecondary)
+            Text("\(Int(task.progress * 100))%").foregroundStyle(Theme.textSecondary)
         case .finished:
-            return Text("已保存").foregroundStyle(Theme.accent)
+            Text("已保存").foregroundStyle(Theme.accent)
         case .failed(let message):
-            return Text(message).foregroundStyle(Theme.danger)
+            Text(message).foregroundStyle(Theme.danger)
         }
     }
 
